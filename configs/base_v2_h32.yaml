@@ -1,0 +1,91 @@
+context:
+  enabled: true
+  feature_columns:
+  - log_return
+  indices:
+    NASDAQ:
+      lag: 1
+      market: us
+    SP500:
+      lag: 1
+      market: us
+    TAIEX:
+      lag: 0
+      market: tw
+    USDTWD:
+      lag: 0
+      market: tw
+    VIX:
+      lag: 1
+      market: us
+  per_market: true
+experiment:
+  models:
+  - B0_RW
+  - B1_LSTM
+  - B2_IntraGNN
+  - B3_Inter_corr
+  - B3_Inter_pair
+  - B3_Inter_union
+  - B3v2_Inter_pair
+  - B3v2_Inter_union
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+features:
+  adr_lag: 1
+  columns:
+  - log_return
+  - log_volume_z
+  - RSI_14
+  - MACD_hist
+  - BB_pos
+  - MA5_dev
+  - MA20_dev
+  target: log_return
+graph:
+  intra_topk_fallback: 2
+  theta_inter: 0.4
+  theta_intra: 0.5
+  use_abs_corr: true
+model:
+  gnn_dropout: 0.3
+  hidden_dim: 32
+  lstm_dropout: 0.2
+  lstm_layers: 1
+model_v2:
+  gnn_dropout: 0.3
+  hidden_dim: 32
+  lstm_dropout: 0.2
+  num_heads: 4
+paths:
+  aligned_dir: data/aligned
+  checkpoints_dir: results/checkpoints
+  external_data_root: /Users/lichengjun/Desktop/Multiplex_gnn_stock_prediction/data
+  figs_dir: results/figs
+  graphs_dir: data/windows
+  results_dir: results
+  windows_dir: data/windows
+split:
+  train_end: '2023-06-30'
+  val_end: '2024-06-30'
+tickers_config: configs/tickers_tw_adr.yaml
+train:
+  batch_size: 32
+  early_stopping_patience: 10
+  epochs: 100
+  loss_on: tw_only
+  lr: 0.001
+  weight_decay: 0.0001
+train_v2:
+  batch_size: 32
+  early_stopping_patience: 15
+  epochs: 100
+  lr: 0.001
+  weight_decay: 0.0001
+window:
+  L: 20
+  horizon: 1

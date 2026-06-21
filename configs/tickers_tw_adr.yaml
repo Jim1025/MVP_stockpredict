@@ -1,0 +1,23 @@
+# 7 ADR-TW dual-listed pairs (node order: TW first 0-6, ADR 7-13)
+pairs:
+  - tw: "2303"   # 聯電 UMC
+    adr: "UMC"
+    name: "UMC"
+  - tw: "2317"   # 鴻海 Hon Hai
+    adr: "HNHPF"
+    name: "Hon Hai"
+  - tw: "2330"   # 台積電
+    adr: "TSM"
+    name: "TSMC"
+  - tw: "2409"   # 友達 AUO
+    adr: "AUOTY"
+    name: "AUO"
+  - tw: "2412"   # 中華電信
+    adr: "CHT"
+    name: "Chunghwa Telecom"
+  - tw: "3711"   # 日月光投控
+    adr: "ASX"
+    name: "ASE Holdings"
+  - tw: "8150"   # 南茂
+    adr: "IMOS"
+    name: "ChipMOS"

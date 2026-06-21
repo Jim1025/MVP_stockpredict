@@ -1,0 +1,130 @@
+# =========================================================================
+# Python
+# =========================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+wheels/
+share/python-wheels/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =========================================================================
+# Virtual environments
+# =========================================================================
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.envrc
+
+# =========================================================================
+# Secrets / local config
+# =========================================================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# =========================================================================
+# Testing / coverage / linters
+# =========================================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# =========================================================================
+# IDE / editor / tool-specific
+# =========================================================================
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# =========================================================================
+# Jupyter
+# =========================================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# =========================================================================
+# Project data — recomputable from yfinance + extension script
+# =========================================================================
+data/aligned/
+data/windows/
+data/extended_features/
+
+# =========================================================================
+# Training artifacts
+# =========================================================================
+results/checkpoints/
+results/per_seed/
+results/figs/
+results/v1_0/
+results/v1_5/
+results/v2_0/
+results/v3_0_reg5d/
+results/v3_0_cls/
+results/comparison.csv
+results/runs_raw.csv
+results/ablation.csv
+results/*.csv
+results/*.json
+
+# Tensor / model files anywhere
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+
+# =========================================================================
+# Logs / temp
+# =========================================================================
+*.log
+logs/
+tmp/
+.tmp/
+
+# =========================================================================
+# Generated configs created on-the-fly (not the curated ones in configs/)
+# =========================================================================
+configs/*_tmp.yaml
+configs/*_generated.yaml

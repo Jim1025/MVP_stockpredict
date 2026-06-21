@@ -1,0 +1,88 @@
+paths:
+  external_data_root: "/Users/lichengjun/Desktop/Multiplex_gnn_stock_prediction/data"
+  extended_features_dir: "data/extended_features"   # v3: own features dir (2013-2025) created by 08_extend_history.py
+  use_extended: true                                # v3: switch loader to extended_features
+  aligned_dir: "data/aligned"
+  windows_dir: "data/windows"
+  graphs_dir: "data/windows"          # stored alongside windows for convenience
+  results_dir: "results"
+  checkpoints_dir: "results/checkpoints"
+  figs_dir: "results/figs"
+
+tickers_config: "configs/tickers_tw_adr.yaml"
+
+# v3: task switching
+task:
+  kind: "regression_5d"               # regression_1d | regression_5d | classification_3way
+  horizon: 5
+  direction_threshold_sigma: 0.5      # only used by classification_3way
+
+features:
+  # Columns pulled from features/{tw,adr}/<ticker>.csv
+  columns: ["log_return", "log_volume_z", "RSI_14", "MACD_hist", "BB_pos", "MA5_dev", "MA20_dev"]
+  target: "log_return"                # predict t+1 log_return
+  # ADR feature lag (avoid look-ahead since US market closes after TW): take ADR at t-1
+  adr_lag: 1
+
+# v1.5+v2: market-index global context. v2 adds `per_market` to restrict visibility.
+context:
+  enabled: true
+  per_market: true                    # v2: TW nodes see TW indices only; ADR sees US only
+  feature_columns: ["log_return"]
+  indices:                            # lag + market tag per index
+    SP500:   { lag: 1, market: "us" }
+    NASDAQ:  { lag: 1, market: "us" }
+    VIX:     { lag: 1, market: "us" }
+    TAIEX:   { lag: 0, market: "tw" }
+    USDTWD:  { lag: 0, market: "tw" }
+
+split:
+  train_end: "2023-06-30"
+  val_end:   "2024-06-30"
+  # test = val_end..end of data
+
+window:
+  L: 20
+  horizon: 1                          # predict t+1
+
+graph:
+  theta_intra: 0.5
+  theta_inter: 0.4
+  use_abs_corr: true
+  intra_topk_fallback: 2              # if avg degree < 1, fallback to top-k NN
+
+model:
+  hidden_dim: 32
+  lstm_layers: 1
+  lstm_dropout: 0.2
+  gnn_dropout: 0.3
+
+# v2: higher capacity + multi-head fusion
+model_v2:
+  hidden_dim: 64
+  num_heads: 4
+  lstm_dropout: 0.2
+  gnn_dropout: 0.3
+
+train:
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 10
+  loss_on: "tw_only"                  # only TW node loss counted
+
+train_v2:
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 15
+
+experiment:
+  seeds: [0, 1, 2, 3, 4]
+  models: [
+    "B0_RW", "B1_LSTM", "B2_IntraGNN",
+    "B3_Inter_corr", "B3_Inter_pair", "B3_Inter_union",
+    "B3v2_Inter_pair", "B3v2_Inter_union",
+  ]
