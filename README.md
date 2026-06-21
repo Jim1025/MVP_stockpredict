@@ -236,11 +236,3 @@ mvp_stockpredict/
 - **框架**:PyTorch 2.x、PyTorch Geometric 2.8
 
 ---
-
-## 10. 詳細實驗計畫
-
-完整迭代決策、消融討論、各階段 verification 條件記錄於:
-
-```
-/Users/lichengjun/.claude/plans/users-lichengjun-desktop-fintech-resear-ticklish-planet.md
-```
